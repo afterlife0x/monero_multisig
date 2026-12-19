@@ -1,0 +1,10 @@
+analyzer:
+  exclude:
+    - lib/src/rust/**
+linter:
+  rules:
+    - avoid_relative_lib_imports
+    - cancel_subscriptions
+    - unawaited_futures
+    - directives_ordering
+    - no_leading_underscores_for_local_identifiers

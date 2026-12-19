@@ -1,0 +1,7 @@
+# Changelog
+
+## Unreleased · 0.1.0-dev.1
+
+* Provide native group, vault, payment and synchronization interfaces with an advanced API.
+* Add encrypted restart fixtures, multisigner reconciliation and paged payment history.
+* Exercise offline rollback, interrupted signing and local-chain integration tooling.

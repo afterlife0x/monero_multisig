@@ -1,0 +1,9 @@
+name: monero_multisig
+description: Monero threshold group creation, signing and wallet operations for native Dart hosts.
+version: 0.1.0-dev.1
+repository: https://github.com/afterlife0x/monero_multisig
+publish_to: none
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+dependencies:
+  flutter_rust_bridge: 2.11.1

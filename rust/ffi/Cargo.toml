@@ -1,0 +1,38 @@
+[package]
+# Must equal the iOS pod name and the flutter_rust_bridge stem. The pod links
+# lib<name>.a and the Dart loader opens <name>.framework/<name>.
+name = "cake_multisig"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "flutter_rust_bridge bindings for cake_multisig_core."
+publish = false
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+cake_multisig_core = { path = ".." }
+# Must match the Dart package and the codegen exactly (checked at startup).
+flutter_rust_bridge = { version = "=2.11.1" }
+rand_core = { version = "=0.6.4", features = ["getrandom"] }
+zeroize = { version = "=1.8.2" }
+# Session-id derivation, as in the core.
+transcript = { package = "flexible-transcript", version = "=0.3.4", default-features = false, features = ["std", "recommended"] }
+# The node, reached through the app's HTTP client (not through Tor yet: the
+# apps refuse to connect while Tor is on). Same versions the core and its
+# regtest tests already use (Cargo.lock).
+monero-wallet = { version = "=0.2.0", features = ["multisig"] }
+monero-daemon-rpc = { version = "=0.2.0" }
+# Batched blocks for the sync (src/blocks.rs). Versions monero-daemon-rpc
+# 0.2.0 already brings in (Cargo.lock).
+monero-epee = { version = "=0.2.1" }
+monero-interface = { version = "=0.2.0" }
+monero-oxide = { version = "=0.1.0" }
+# HTTP digest authentication for nodes with a login, as monero-oxide's own
+# monero-simple-request-rpc does.
+digest_auth = { version = "=0.3.1" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

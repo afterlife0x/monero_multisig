@@ -1,0 +1,82 @@
+[package]
+name = "cake_multisig_core"
+version = "0.1.0"
+edition = "2021"
+# monero-wallet 0.2.0 declares rust-version 1.89, the highest among the
+# dependencies below.
+rust-version = "1.89"
+license = "MIT"
+description = "Native threshold group creation, signing and wallet operations for Monero."
+publish = false
+
+# The FFI crate for the Flutter plugin lives in ffi/. One workspace keeps a
+# single Cargo.lock, so the app builds exactly the dependency graph that the
+# core's tests ran against. `cargo test` here still runs only the core.
+[workspace]
+members = ["ffi"]
+
+# Every direct dependency is pinned to an exact, published version. These are
+# security-critical libraries: a version change must be a reviewed decision.
+[dependencies]
+# Key types shared by the DKG and FROST (Serai; audited by Cypher Stack in
+# March 2023 up to commit 669d2dbf, later changes unaudited).
+dkg = { version = "=0.6.1", default-features = false, features = ["std"] }
+dkg-pedpop = { version = "=0.6.0" }
+modular-frost = { version = "=0.11.1", default-features = false, features = ["ed25519"] }
+dalek-ff-group = { version = "=0.5.0", default-features = false, features = ["std"] }
+ciphersuite = { version = "=0.4.2", default-features = false, features = ["std"] }
+transcript = { package = "flexible-transcript", version = "=0.3.4", default-features = false, features = ["std", "recommended"] }
+# Not used directly. dkg-pedpop 0.6.0 imports `multiexp::BatchVerifier`, which
+# multiexp only exports with its `batch` feature, but its manifest does not
+# enable that feature: on its own it does not compile. Enabling the feature here
+# fixes the build through Cargo's feature unification.
+multiexp = { version = "=0.4.2", default-features = false, features = ["std", "batch"] }
+# Not used directly. Pinned to 0.5.2 instead of 0.5.3: both have identical
+# `src/` (checked with diff). 0.5.3 only widens its multiexp requirement to
+# accept 0.5, so Cargo resolves it to multiexp 0.5 while dkg-pedpop 0.6.0 hands
+# it a multiexp 0.4 `BatchVerifier`, and the build fails with mismatched types.
+schnorr = { package = "schnorr-signatures", version = "=0.5.2", default-features = false, features = ["std"] }
+
+# Identity signatures for the ceremony confirmation. 2.2.0 shares
+# curve25519-dalek 4 with monero-oxide.
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std", "zeroize", "rand_core"] }
+
+# Envelopes: HPKE (RFC 9180) with X-Wing, HKDF-SHA256 and ChaCha20-Poly1305.
+# 0.15.1 is the newest release older than two weeks. Its `src/` is identical to
+# the v0.15.1 tag, whose known-answer tests (RFC 9180 vectors and the
+# draft-ietf-hpke-pq vectors, including X-Wing with HKDF-SHA256 and
+# ChaCha20-Poly1305 in base mode) pass. Not independently audited (its README).
+hpke = { version = "=0.15.1", default-features = false, features = ["alloc", "getrandom", "x25519", "mlkem", "chacha"] }
+
+# Monero wallet functionality and FROSTLASS (threshold CLSAG) from
+# monero-oxide. The published 0.2.0 sources are identical to the reviewed
+# commit a6b4670 (checked with diff).
+monero-wallet = { version = "=0.2.0", features = ["multisig"] }
+
+# Records at rest: XChaCha20-Poly1305. 0.11.0 is the version hpke already
+# brings into the graph.
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+
+# Rejecting low-order X25519 halves of member encryption keys. 4.1.3 is the
+# version monero-oxide and ed25519-dalek already use.
+curve25519-dalek = { version = "=4.1.3", default-features = false, features = ["alloc", "zeroize"] }
+
+# A member's backup file: PBKDF2-HMAC-SHA512, as Cake Wallet's own backups
+# (cake_backup version 2). Versions hpke already brings into the graph
+# (Cargo.lock), so no new crate.
+hmac = { version = "=0.13.0", default-features = false }
+sha2 = { version = "=0.11.3", default-features = false }
+
+rand_core = { version = "=0.6.4", features = ["getrandom"] }
+zeroize = { version = "=1.8.2", features = ["zeroize_derive"] }
+thiserror = { version = "=2.0.17" }
+
+[dev-dependencies]
+# Threshold CLSAG (FROSTLASS) as published by monero-oxide; used by the tests
+# to prove that keys from our ceremony sign valid Monero ring signatures.
+monero-clsag = { version = "=0.1.0", features = ["multisig"] }
+monero-ed25519 = { version = "=0.1.0" }
+# Only for the regtest tests (`cargo test -- --ignored`), which talk to a
+# local monerod. The app will reach its node through Cake's Tor transport.
+monero-simple-request-rpc = { version = "=0.1.0" }
+tokio = { version = "=1.54.1", default-features = false, features = ["macros", "rt"] }
