@@ -30,7 +30,10 @@ Future<void> main() async {
               if (params != null) 'params': params
             })),
             maxResponseBytes: BigInt.from(1024 * 1024)));
-        if (reply.status != 200) throw StateError('Regtest RPC failed');
+        if (reply.status != 200) {
+          throw StateError(
+              'Regtest $method failed (HTTP ${reply.status}, ${reply.error ?? 'no transport error'})');
+        }
         final body =
             jsonDecode(utf8.decode(reply.body)) as Map<String, dynamic>;
         if (body['error'] != null)
@@ -41,8 +44,19 @@ Future<void> main() async {
       Future<int> height() async =>
           (await rpc('get_block_count'))['count'] as int;
       Future<void> mine(int blocks, String address) async {
-        await rpc('generateblocks',
-            {'amount_of_blocks': blocks, 'wallet_address': address});
+        // A single 1,499-block request can exceed the client's per-step
+        // deadline. Keep the production timeout and check each batch.
+        var expected = await height();
+        while (blocks > 0) {
+          final batch = blocks > 50 ? 50 : blocks;
+          await rpc('generateblocks',
+              {'amount_of_blocks': batch, 'wallet_address': address});
+          expected += batch;
+          if (await height() != expected) {
+            throw StateError('Unexpected block count after generateblocks');
+          }
+          blocks -= batch;
+        }
       }
 
       // monerod regtest uses mainnet address encoding. Only loopback is used.
