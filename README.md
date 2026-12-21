@@ -1,6 +1,10 @@
 # Monero Multisig
 
-Native Dart and Rust SDK preview 0.1.0-dev.1 for threshold Monero groups. The Rust workspace and generated Dart bindings live here. A host supplies authenticated links, protected local storage, user consent, network policy and UI. Flutter and Nearby are optional host integrations.
+Monero Multisig is a native Dart and Rust SDK for creating threshold groups, scanning a chain and coordinating payments. The host supplies authenticated links, protected storage, user approval and access to a Monero node. Use disposable groups with this development preview.
+
+The [Cake Wallet walkthrough](docs/cake-wallet.md) shows group creation and payment approval in the integrated [afterlife0x fork](https://github.com/afterlife0x/cake_wallet/tree/main).
+
+Start with the [local simulation](#run-a-local-simulation) to try the package. For review, use the [code map](CODE-MAP.md) and [audit guide](AUDIT.md).
 
 ## Run a local simulation
 
@@ -8,12 +12,12 @@ Use Dart and a Rust toolchain compatible with the manifests. The commands below 
 
 ```sh
 dart pub get
-cargo build --manifest-path rust/Cargo.toml --release --locked -p cake_multisig
-export CAKE_MULTISIG_DYLIB="$PWD/rust/target/release/libcake_multisig.dylib"
+cargo build --manifest-path rust/Cargo.toml --release --locked -p monero_multisig_ffi
+export MONERO_MULTISIG_DYLIB="$PWD/rust/target/release/libmonero_multisig_ffi.dylib"
 dart example/ceremony.dart
 dart example/wallet.dart
 dart test/sdk_test.dart
-cargo build --manifest-path rust/Cargo.toml --release --locked -p cake_multisig_core --example synthetic_chain
+cargo build --manifest-path rust/Cargo.toml --release --locked -p monero_multisig_core --example synthetic_chain
 export MULTISIG_TEST_CHAIN="$PWD/rust/target/release/examples/synthetic_chain"
 dart test/offline_signing.dart
 dart test/process_restart.dart
@@ -111,7 +115,7 @@ The archive is under `rust/target/ios/<platform>/Release` unless a destination i
 
 A host using `WalletHandle.sync_`, `propose`, `coordinateSigning` or `joinSigning` must select the network, enforce a fee ceiling, independently display the reconstructed payment summary, obtain explicit user authorization and durably preserve reservations. An interrupted signing round can still yield a publishable transaction. Reconcile before retrying. Backups exclude pending transactions. Node selection, authentication, proxy policy and broadcast are host decisions.
 
-The native binary retains the `cake_multisig` stem for compatibility. Regenerate bindings from this package using its bridge configuration. Rust-only consumers can start at [the core](rust/src/lib.rs). Run the ignored tests with the local regtest environment before considering release. This preview has no production approval, independent cryptographic sign-off or demonstrated interoperability with other multisig implementations.
+The native binary uses the `monero_multisig_ffi` stem. Regenerate bindings from this package using its bridge configuration. Rust-only consumers can start at [the core](rust/src/lib.rs). Run the ignored tests with the local regtest environment before considering release. This preview has no production approval, independent cryptographic sign-off or demonstrated interoperability with other multisig implementations.
 
 ## Verify a checkout
 
@@ -121,8 +125,16 @@ python3 tool/verify.py
 
 The [verification script](tool/verify.py) resolves the lockfile and runs analysis, formatting, examples and contracts in the Dart VM and as compiled executables. The Rust workspace is checked with rustfmt, Clippy and Cargo tests. The standalone library and the synthetic chain fixture are built locally. See [contributing](CONTRIBUTING.md) for prerequisites. Use `--offline` with populated caches.
 
-## Reference apps
+## Use in another project
 
-[Cake Wallet adapter](https://github.com/afterlife0x/cake_wallet/tree/integration/all/packages/cake_multisig) · [Cupcake Multisig example](https://github.com/afterlife0x/cupcake/tree/feature/multisig) · [Combined demo](https://github.com/afterlife0x/cake_wallet/tree/integration/all)
+For a local checkout next to your app, add this to its `pubspec.yaml`.
 
-These are community reference integrations. Each app supplies its own user consent, storage and device lifecycle. The SDK runs without either checkout. For development, point a path dependency at this directory or pin the reviewed Git commit. Publication to pub.dev is disabled.
+```yaml
+dependencies:
+  monero_multisig:
+    path: ../monero_multisig
+```
+
+Run `dart pub get`. Build the native library from the same revision and follow [Primary interface](#primary-interface) to initialize it. The SDK runs without Flutter or Nearby.
+
+For a shared checkout, use a Git dependency pinned to the reviewed commit. Publication to pub.dev is disabled.

@@ -37,7 +37,7 @@ Future<void> _sign() async {
     throw StateError('Expected test input and an empty working directory');
   }
   await MoneroMultisig.initialize(
-      libraryPath: Platform.environment['CAKE_MULTISIG_DYLIB']);
+      libraryPath: Platform.environment['MONERO_MULTISIG_DYLIB']);
   final a = MultisigVault.fromKey(Uint8List.sublistView(keys, 0, 32));
   final b = MultisigVault.fromKey(Uint8List.sublistView(keys, 32));
   keys.fillRange(0, keys.length, 0);
@@ -111,7 +111,7 @@ Future<void> _recover(Directory directory, Uint8List keys) async {
   final members = expected['members'] as List;
   if (members.length != 2) throw StateError('Missing member');
   await MoneroMultisig.initialize(
-      libraryPath: Platform.environment['CAKE_MULTISIG_DYLIB']);
+      libraryPath: Platform.environment['MONERO_MULTISIG_DYLIB']);
   try {
     for (final (i, record) in members.indexed) {
       final vault = MultisigVault.fromKey(

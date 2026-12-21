@@ -14,7 +14,7 @@ abstract class DeviceKeysHandle implements RustOpaqueInterface {
 
   /// New random keys.
   static Future<DeviceKeysHandle> generate() =>
-      CakeMultisigLib.instance.api.crateApiDeviceDeviceKeysHandleGenerate();
+      MoneroMultisigLib.instance.api.crateApiDeviceDeviceKeysHandleGenerate();
 
   /// The public keys to share with the other members.
   Uint8List publicKeys();
@@ -33,7 +33,7 @@ abstract class RosterHandle implements RustOpaqueInterface {
   /// Refuses invalid parameters, malformed keys and repeated keys.
   factory RosterHandle(
           {required int threshold, required List<Uint8List> members}) =>
-      CakeMultisigLib.instance.api.crateApiDeviceRosterHandleNew(
+      MoneroMultisigLib.instance.api.crateApiDeviceRosterHandleNew(
           threshold: threshold, members: members);
 
   /// The number of members.

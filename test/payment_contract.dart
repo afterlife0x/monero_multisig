@@ -94,7 +94,7 @@ Future<void> exercisePayment(Network network,
             List<MultisigWallet> wallets, void Function() refuseObserverWrite)?
         checkChain}) async {
   await MoneroMultisig.initialize(
-      libraryPath: Platform.environment['CAKE_MULTISIG_DYLIB']);
+      libraryPath: Platform.environment['MONERO_MULTISIG_DYLIB']);
   final directory = await Directory.systemTemp.createTemp('multisig-contract-');
   final rng = Random.secure();
   Uint8List key() =>

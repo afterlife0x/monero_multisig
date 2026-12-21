@@ -23,7 +23,7 @@ Future<Uint8List> seal(
         required int recipient,
         required int sequence,
         required List<int> payload}) =>
-    CakeMultisigLib.instance.api.crateApiEnvelopeSeal(
+    MoneroMultisigLib.instance.api.crateApiEnvelopeSeal(
         device: device,
         roster: roster,
         session: session,
@@ -35,13 +35,13 @@ Future<Uint8List> seal(
 
 /// Reads an envelope's header without opening it, to forward it.
 EnvelopeRoute route({required List<int> envelope}) =>
-    CakeMultisigLib.instance.api.crateApiEnvelopeRoute(envelope: envelope);
+    MoneroMultisigLib.instance.api.crateApiEnvelopeRoute(envelope: envelope);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboxHandle>>
 abstract class InboxHandle implements RustOpaqueInterface {
   /// An empty inbox for `session`.
   factory InboxHandle({required List<int> session}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiEnvelopeInboxHandleNew(session: session);
 
   /// Decrypts and verifies an envelope addressed to participant `me`, and

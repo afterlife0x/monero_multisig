@@ -57,13 +57,13 @@ def main():
         raise SystemExit('Install monerod or supply --monerod PATH')
     subprocess.run([binary, '--version'], check=True, timeout=10)
     port = ephemeral_port()
-    library = {'darwin': 'libcake_multisig.dylib', 'linux': 'libcake_multisig.so',
-               'win32': 'cake_multisig.dll'}[sys.platform]
+    library = {'darwin': 'libmonero_multisig_ffi.dylib', 'linux': 'libmonero_multisig_ffi.so',
+               'win32': 'monero_multisig_ffi.dll'}[sys.platform]
     rust = ROOT / 'rust'
     path = rust / 'target/release' / library
     if not path.is_file() or not (ROOT / '.dart_tool/package_config.json').is_file():
         raise SystemExit('Run python3 tool/verify.py first')
-    env = dict(os.environ, MONEROD_REGTEST_PORT=str(port), CAKE_MULTISIG_DYLIB=str(path),
+    env = dict(os.environ, MONEROD_REGTEST_PORT=str(port), MONERO_MULTISIG_DYLIB=str(path),
                CARGO_TARGET_DIR=str(rust / 'target'))
     with tempfile.TemporaryDirectory(prefix='multisig-regtest-') as name:
         work = Path(name)

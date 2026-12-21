@@ -4,7 +4,7 @@ use flutter_rust_bridge::{frb, DartFnFuture};
 use rand_core::{OsRng, RngCore};
 use zeroize::Zeroizing;
 
-use cake_multisig_core::signing::{
+use monero_multisig_core::signing::{
   self, AwaitingPreprocesses, AwaitingSignatureShares, Proposal, SigningError,
 };
 use monero_wallet::{

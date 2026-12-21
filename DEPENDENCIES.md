@@ -2,6 +2,14 @@
 
 This source inventory includes build tools, test dependencies and conditional targets. The SHA-256 values come from the committed lockfiles. Review the licenses of the components in the actual target before redistributing binaries.
 
+## Known advisories (checked 21 Dec 2026)
+
+* **serde_json** RUSTSEC-2026-0649, -0650 and -0659 (fixed in 1.0.157). The lockfile now pins 1.0.157. Only the regtest tests use it, through `monero-simple-request-rpc`; the shipped library does not.
+* **curve25519-dalek 4.1.3**, RUSTSEC-2026-0620: an arithmetic bug in the AVX-512 backend, fixed only in 5.1.0.
+  * monero-oxide's stack (`dalek-ff-group` 0.5, `modular-frost`, `monero-ed25519`) requires 4.1, so 4.1.3 stays pinned.
+  * That backend is compiled only on x86_64 and only with a nightly compiler. `tool/build-android.sh` and `tool/build-ios.sh` pass `--cfg curve25519_dalek_backend="serial"` for every target, so it is left out whatever the toolchain. The ARM targets never use it.
+* **crypto-bigint 0.5.5**, RUSTSEC-2026-0387: timing variability in operations meant to be constant-time, fixed in 0.7.6. It comes in through `dalek-ff-group` 0.5 and `monero-ed25519`, and cannot move until monero-oxide releases versions on crypto-bigint 0.7. To be reported to monero-oxide. Until then a local attacker who can time a signing phone precisely remains a theoretical concern.
+
 | Ecosystem | Dependency | Version | Source SHA-256 |
 |---|---|---|---|
 | Dart | [args](https://pub.dev/packages/args/versions/2.7.0) | 2.7.0 | `d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04` |
@@ -208,7 +216,7 @@ This source inventory includes build tools, test dependencies and conditional ta
 | Rust | [serde](https://crates.io/crates/serde/1.0.229) | 1.0.229 | `4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba` |
 | Rust | [serde_core](https://crates.io/crates/serde_core/1.0.229) | 1.0.229 | `67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48` |
 | Rust | [serde_derive](https://crates.io/crates/serde_derive/1.0.229) | 1.0.229 | `e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348` |
-| Rust | [serde_json](https://crates.io/crates/serde_json/1.0.154) | 1.0.154 | `e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6` |
+| Rust | [serde_json](https://crates.io/crates/serde_json/1.0.157) | 1.0.157 | `debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc` |
 | Rust | [sha2](https://crates.io/crates/sha2/0.10.9) | 0.10.9 | `a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283` |
 | Rust | [sha2](https://crates.io/crates/sha2/0.11.3) | 0.11.3 | `820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c` |
 | Rust | [sha3](https://crates.io/crates/sha3/0.10.9) | 0.10.9 | `77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874` |

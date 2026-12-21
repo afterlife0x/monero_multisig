@@ -41,15 +41,20 @@ for arch in $architectures; do
     iphonesimulator/x86_64) target=x86_64-apple-ios ;;
     *) echo "Unsupported target $platform/$arch" >&2; exit 2 ;;
   esac
-  args=(build --locked --target "$target" --package cake_multisig)
+  # curve25519-dalek 4.1.3, pinned by monero-oxide, compiles an AVX-512 backend
+  # on x86_64 with a nightly compiler (RUSTSEC-2026-0620, fixed only in 5.1).
+  # The serial backend leaves it out whatever toolchain is installed.
+  key=$(echo "${target//-/_}" | tr '[:lower:]' '[:upper:]')
+  export "CARGO_TARGET_${key}_RUSTFLAGS=--cfg curve25519_dalek_backend=\"serial\""
+  args=(build --locked --target "$target" --package monero_multisig_ffi)
   if [[ "$profile" == release ]]; then args+=(--release); fi
   "$cargo" "${args[@]}"
-  archives+=("$CARGO_TARGET_DIR/$target/$profile/libcake_multisig.a")
+  archives+=("$CARGO_TARGET_DIR/$target/$profile/libmonero_multisig_ffi.a")
 done
 if [[ ${#archives[@]} -eq 1 ]]; then
-  cp "${archives[0]}" "$work/libcake_multisig.a"
+  cp "${archives[0]}" "$work/libmonero_multisig_ffi.a"
 else
-  xcrun lipo -create "${archives[@]}" -output "$work/libcake_multisig.a"
+  xcrun lipo -create "${archives[@]}" -output "$work/libmonero_multisig_ffi.a"
 fi
-mv -f "$work/libcake_multisig.a" "$output/libcake_multisig.a"
+mv -f "$work/libmonero_multisig_ffi.a" "$output/libmonero_multisig_ffi.a"
 echo "Built $platform $architectures $profile"

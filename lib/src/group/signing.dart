@@ -22,7 +22,7 @@ const transactionHashLength = 32;
 /// can turn a retry into an equivocation proof against it.
 Uint8List signingRunSession(Uint8List proposalId, Map<int, Uint8List> nonces) {
   final indexes = nonces.keys.toList()..sort();
-  return deriveSessionId(label: 'cake-multisig/signing-run/v1', parts: [
+  return deriveSessionId(label: 'monero-multisig/signing-run/v1', parts: [
     proposalId,
     for (final i in indexes)
       Uint8List.fromList([i & 0xff, i >> 8, ...nonces[i]!]),

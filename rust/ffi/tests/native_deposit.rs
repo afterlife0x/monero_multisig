@@ -3,13 +3,13 @@
 
 use rand_core::{OsRng, RngCore};
 
-use cake_multisig::{
-  api::storage::{open_device_keys, WrappingKeyHandle},
-  native::cake_multisig_deposit_wrapping_key,
-};
-use cake_multisig_core::{
+use monero_multisig_core::{
   storage::{store_device_keys, WrappingKey},
   DeviceKeys,
+};
+use monero_multisig_ffi::{
+  api::storage::{open_device_keys, WrappingKeyHandle},
+  native::cake_multisig_deposit_wrapping_key,
 };
 
 fn deposit(key: &mut [u8]) -> i64 {

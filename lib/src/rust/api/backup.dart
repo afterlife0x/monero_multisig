@@ -12,7 +12,7 @@ import 'storage.dart';
 
 /// The shortest passphrase [`export_member_backup`] accepts, in characters.
 int memberBackupMinPassphrase() =>
-    CakeMultisigLib.instance.api.crateApiBackupMemberBackupMinPassphrase();
+    MoneroMultisigLib.instance.api.crateApiBackupMemberBackupMinPassphrase();
 
 /// This device's keys for one group, and the app's `details` of the group,
 /// encrypted with `passphrase` (PBKDF2-HMAC-SHA512, XChaCha20-Poly1305).
@@ -23,13 +23,13 @@ Future<Uint8List> exportMemberBackup(
         required GroupKeysHandle keys,
         required List<int> details,
         required String passphrase}) =>
-    CakeMultisigLib.instance.api.crateApiBackupExportMemberBackup(
+    MoneroMultisigLib.instance.api.crateApiBackupExportMemberBackup(
         device: device, keys: keys, details: details, passphrase: passphrase);
 
 /// Whether `file` looks like a member backup, before asking for its
 /// passphrase.
 bool isMemberBackup({required List<int> file}) =>
-    CakeMultisigLib.instance.api.crateApiBackupIsMemberBackup(file: file);
+    MoneroMultisigLib.instance.api.crateApiBackupIsMemberBackup(file: file);
 
 /// Opens a backup file and seals what it holds with `key`. `storage` for a
 /// wrong passphrase or a modified file (they cannot be told apart),
@@ -39,7 +39,7 @@ Future<RestoredMember> importMemberBackup(
         {required List<int> file,
         required String passphrase,
         required WrappingKeyHandle key}) =>
-    CakeMultisigLib.instance.api.crateApiBackupImportMemberBackup(
+    MoneroMultisigLib.instance.api.crateApiBackupImportMemberBackup(
         file: file, passphrase: passphrase, key: key);
 
 /// What a backup file restores, already sealed with this device's wrapping

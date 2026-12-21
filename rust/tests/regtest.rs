@@ -30,7 +30,7 @@ use monero_wallet::{
   OutputWithDecoys, Scanner, ViewPair, WalletOutput, DEFAULT_LOCK_WINDOW,
 };
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   ceremony::GroupKeys,
   envelope::{open, seal, MessageKind},
   signing::{approve, summarize, view_pair, Proposal, SigningError},

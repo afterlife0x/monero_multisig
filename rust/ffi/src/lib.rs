@@ -1,4 +1,4 @@
-//! flutter_rust_bridge bindings for `cake_multisig_core`.
+//! flutter_rust_bridge bindings for `monero_multisig_core`.
 //!
 //! Everything secret stays in Rust behind opaque handles: Dart only ever holds
 //! public keys, protocol messages and sealed records. The generated glue

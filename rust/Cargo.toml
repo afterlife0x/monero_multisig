@@ -1,5 +1,5 @@
 [package]
-name = "cake_multisig_core"
+name = "monero_multisig_core"
 version = "0.1.0"
 edition = "2021"
 # monero-wallet 0.2.0 declares rust-version 1.89, the highest among the

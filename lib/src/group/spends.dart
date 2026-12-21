@@ -9,7 +9,7 @@ export 'spend_exchange.dart' show maxSpendsPerExchange;
 
 /// The `cake_nearby` purpose of telling another member about the group's
 /// payments.
-const spendsPurpose = 'cake.multisig.spends/1';
+const spendsPurpose = 'monero.multisig.spends/1';
 
 /// Two members of a group tell each other the group's payments the other has
 /// not seen: a member that was not among a payment's signers never learns

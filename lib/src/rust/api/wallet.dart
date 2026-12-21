@@ -46,7 +46,7 @@ abstract class WalletHandle implements RustOpaqueInterface {
   /// at which the group was created, or earlier.
   static Future<WalletHandle> newInstance(
           {required GroupKeysHandle keys, required BigInt restoreHeight}) =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleNew(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleNew(
           keys: keys, restoreHeight: restoreHeight);
 
   /// The proposals that may still be published: their inputs are reserved,

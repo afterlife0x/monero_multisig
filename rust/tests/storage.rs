@@ -6,7 +6,7 @@ mod common;
 use rand_core::OsRng;
 use zeroize::Zeroizing;
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   envelope::{open, seal as seal_envelope, MessageKind},
   storage::{
     load_device_keys, load_group_keys, open as open_record, seal, store_device_keys,

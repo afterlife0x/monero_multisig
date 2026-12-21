@@ -15,7 +15,7 @@ use std::sync::Mutex;
 use rand_core::{OsRng, RngCore};
 use zeroize::Zeroizing;
 
-use cake_multisig_core::storage::WrappingKey;
+use monero_multisig_core::storage::WrappingKey;
 
 struct Pending {
   token: i64,

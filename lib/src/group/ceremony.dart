@@ -229,7 +229,7 @@ class CeremonySetup {
 Uint8List ceremonySession(
     int threshold, List<Uint8List> members, List<Uint8List> nonces) {
   final n = members.length;
-  return deriveSessionId(label: 'cake-multisig/ceremony-run/v1', parts: [
+  return deriveSessionId(label: 'monero-multisig/ceremony-run/v1', parts: [
     Uint8List.fromList([threshold & 0xff, threshold >> 8, n & 0xff, n >> 8]),
     for (var i = 0; i < n; i++) ...[members[i], nonces[i]],
   ]);

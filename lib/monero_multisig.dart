@@ -49,7 +49,7 @@ abstract final class MoneroMultisig {
     if (_stopped) return;
     if (_vaults != 0) throw StateError('Close all vaults before shutdown');
     _stopped = true;
-    CakeMultisigLib.dispose();
+    MoneroMultisigLib.dispose();
   }
 
   /// Use an absolute library path on desktop or the plugin loader on mobile.
@@ -65,7 +65,7 @@ abstract final class MoneroMultisig {
       return current;
     }
     _path = libraryPath;
-    return _ready = Future.sync(() => CakeMultisigLib.init(
+    return _ready = Future.sync(() => MoneroMultisigLib.init(
           externalLibrary:
               libraryPath == null ? null : ExternalLibrary.open(libraryPath),
         )).catchError((Object error, StackTrace trace) {

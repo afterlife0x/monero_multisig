@@ -23,7 +23,7 @@ pub fn init_app() {
 #[flutter_rust_bridge::frb(sync)]
 pub fn derive_session_id(label: String, parts: Vec<Vec<u8>>) -> Vec<u8> {
   use transcript::{RecommendedTranscript, Transcript as _};
-  let mut transcript = RecommendedTranscript::new(b"Cake Multisig session id v1");
+  let mut transcript = RecommendedTranscript::new(b"Monero Multisig session id v1");
   transcript.append_message(b"label", label.as_bytes());
   for part in parts {
     transcript.append_message(b"part", part);

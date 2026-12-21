@@ -1,19 +1,18 @@
 [package]
-# Must equal the iOS pod name and the flutter_rust_bridge stem. The pod links
-# lib<name>.a and the Dart loader opens <name>.framework/<name>.
-name = "cake_multisig"
+# Keep the flutter_rust_bridge stem and the Android library name in sync.
+name = "monero_multisig_ffi"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
-description = "flutter_rust_bridge bindings for cake_multisig_core."
+description = "flutter_rust_bridge bindings for monero_multisig_core."
 publish = false
 
 [lib]
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dependencies]
-cake_multisig_core = { path = ".." }
+monero_multisig_core = { path = ".." }
 # Must match the Dart package and the codegen exactly (checked at startup).
 flutter_rust_bridge = { version = "=2.11.1" }
 rand_core = { version = "=0.6.4", features = ["getrandom"] }

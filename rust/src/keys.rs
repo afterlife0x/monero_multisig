@@ -77,7 +77,7 @@ impl EncryptionKey {
 impl fmt::Debug for EncryptionKey {
   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
     // 1216 bytes are not useful in logs; a short digest identifies the key.
-    let mut transcript = RecommendedTranscript::new(b"Cake Multisig encryption key debug");
+    let mut transcript = RecommendedTranscript::new(b"Monero Multisig encryption key debug");
     transcript.append_message(b"key", self.to_bytes());
     let digest = transcript.rng_seed(b"digest");
     write!(f, "EncryptionKey(")?;
@@ -147,7 +147,7 @@ impl MemberKeys {
   /// member (`docs/multisig.md` §4).
   #[must_use]
   pub fn fingerprint(&self) -> [u8; 32] {
-    let mut transcript = RecommendedTranscript::new(b"Cake Multisig member fingerprint v1");
+    let mut transcript = RecommendedTranscript::new(b"Monero Multisig member fingerprint v1");
     transcript.append_message(b"identity", self.identity.to_bytes());
     transcript.append_message(b"encryption", self.encryption.to_bytes());
     transcript.rng_seed(b"fingerprint")

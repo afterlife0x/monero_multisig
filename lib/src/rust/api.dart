@@ -14,7 +14,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 /// different messages in one session.
 Uint8List deriveSessionId(
         {required String label, required List<Uint8List> parts}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiDeriveSessionId(label: label, parts: parts);
 
 /// One message per participant, keyed by participant index.

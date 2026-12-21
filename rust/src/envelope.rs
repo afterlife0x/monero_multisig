@@ -65,13 +65,13 @@ const TAG_LEN: usize = 16;
 /// Bytes an envelope adds to its payload.
 pub const ENVELOPE_OVERHEAD: usize = HEADER_LEN + ENCAPSULATED_KEY_LEN + SIGNATURE_LEN + TAG_LEN;
 
-const HPKE_INFO: &[u8] = b"cake-multisig/envelope/v1";
+const HPKE_INFO: &[u8] = b"monero-multisig/envelope/v1";
 /// Every protocol sends one statement per (session, kind, sender, scope):
 /// the sequence is always 0. Any other value is refused, so a sender cannot
 /// use it to send a second, different statement without being caught as
 /// equivocating, or to fill a recipient's inbox.
 pub const SEQUENCE: u32 = 0;
-const STATEMENT_DOMAIN: &[u8] = b"cake-multisig/statement/v1";
+const STATEMENT_DOMAIN: &[u8] = b"monero-multisig/statement/v1";
 
 /// Why an envelope or statement was refused.
 #[derive(Clone, PartialEq, Eq, Debug, Error)]

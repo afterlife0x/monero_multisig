@@ -1,6 +1,6 @@
 //! Errors as Dart sees them. Messages never contain secret material.
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   envelope::{EnvelopeError, InboxError, MessageKind},
   storage::StorageError,
   CeremonyError, KeyError,

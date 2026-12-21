@@ -12,7 +12,8 @@ use std::collections::BTreeMap;
 use rand_core::OsRng;
 use zeroize::Zeroizing;
 
-use cake_multisig_core::{
+use common::{start_all, without, Group};
+use monero_multisig_core::{
   ceremony,
   envelope::{self, MessageKind, Statement},
   signing::{self, Proposal},
@@ -20,7 +21,6 @@ use cake_multisig_core::{
   wallet::GroupWallet,
   EncryptionKey, IdentitySignature, MemberKeys,
 };
-use common::{start_all, without, Group};
 
 /// xorshift64*: fast, seeded, good enough to pick mutations.
 struct Rng(u64);
@@ -330,7 +330,7 @@ fn proposals_carry_no_hidden_extra_data() {
   );
   assert_eq!(
     refused.unwrap_err(),
-    cake_multisig_core::signing::SigningError::InvalidProposal("extra data is not supported")
+    monero_multisig_core::signing::SigningError::InvalidProposal("extra data is not supported")
   );
   // Nor can it come in through the encoding: a proposal whose data count is
   // not zero never decodes. (Here everything else is empty too; the data
@@ -348,7 +348,7 @@ fn proposals_carry_no_hidden_extra_data() {
     .unwrap();
   assert_eq!(
     Proposal::from_bytes(&bytes).unwrap_err(),
-    cake_multisig_core::signing::SigningError::InvalidProposal("extra data is not supported")
+    monero_multisig_core::signing::SigningError::InvalidProposal("extra data is not supported")
   );
 }
 
@@ -386,7 +386,7 @@ fn only_the_current_ringct_type_is_accepted() {
   );
   assert_eq!(
     refused.unwrap_err(),
-    cake_multisig_core::signing::SigningError::InvalidProposal(
+    monero_multisig_core::signing::SigningError::InvalidProposal(
       "only CLSAG with Bulletproofs+ is accepted"
     )
   );

@@ -5,7 +5,7 @@
 use flutter_rust_bridge::frb;
 use rand_core::OsRng;
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   backup,
   storage::{self, StorageError},
 };

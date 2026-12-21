@@ -15,7 +15,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// A new random 32-byte session identifier, chosen by the coordinator.
 Uint8List newSessionId() =>
-    CakeMultisigLib.instance.api.crateApiCeremonyNewSessionId();
+    MoneroMultisigLib.instance.api.crateApiCeremonyNewSessionId();
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<DkgSession>>
 abstract class DkgSession implements RustOpaqueInterface {
@@ -70,7 +70,7 @@ abstract class DkgSession implements RustOpaqueInterface {
           required int me,
           required List<int> sessionId,
           required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionStart(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionStart(
           roster: roster, me: me, sessionId: sessionId, device: device);
 
   /// The transcript hash every member must have signed, once shares were

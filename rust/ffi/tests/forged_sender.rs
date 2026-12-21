@@ -4,16 +4,16 @@
 
 use rand_core::{OsRng, RngCore};
 
-use cake_multisig::api::{
+use monero_multisig_core::{
+  envelope::{seal_statement, MessageKind, Statement},
+  storage::{store_device_keys, WrappingKey},
+  DeviceKeys,
+};
+use monero_multisig_ffi::api::{
   device::RosterHandle,
   envelope::InboxHandle,
   error::ErrorKind,
   storage::{open_device_keys, WrappingKeyHandle},
-};
-use cake_multisig_core::{
-  envelope::{seal_statement, MessageKind, Statement},
-  storage::{store_device_keys, WrappingKey},
-  DeviceKeys,
 };
 
 #[test]
@@ -21,8 +21,8 @@ fn a_forged_signature_names_nobody() {
   let devices: Vec<DeviceKeys> = (0..3).map(|_| DeviceKeys::generate(&mut OsRng)).collect();
   let members = devices.iter().map(|d| d.public().to_bytes()).collect();
   let roster = RosterHandle::new(2, members).unwrap();
-  let core_roster = cake_multisig_core::Roster::new(
-    cake_multisig_core::GroupParams::new(2, 3).unwrap(),
+  let core_roster = monero_multisig_core::Roster::new(
+    monero_multisig_core::GroupParams::new(2, 3).unwrap(),
     devices.iter().map(|d| d.public().clone()).collect(),
   )
   .unwrap();

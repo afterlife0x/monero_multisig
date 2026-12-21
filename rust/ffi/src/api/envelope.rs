@@ -2,7 +2,7 @@
 
 use flutter_rust_bridge::frb;
 
-use cake_multisig_core::envelope::{self, Delivery, Inbox, MessageKind};
+use monero_multisig_core::envelope::{self, Delivery, Inbox, MessageKind};
 
 use super::{
   array,

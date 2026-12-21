@@ -94,7 +94,7 @@ Future<void> main() async {
 
 Future<void> run() async {
   await MoneroMultisig.initialize(
-      libraryPath: Platform.environment['CAKE_MULTISIG_DYLIB']);
+      libraryPath: Platform.environment['MONERO_MULTISIG_DYLIB']);
   final a = temporaryVault(), b = temporaryVault();
   try {
     final records = await simulate(a, b);

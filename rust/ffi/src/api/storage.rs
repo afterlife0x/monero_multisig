@@ -5,9 +5,9 @@ use flutter_rust_bridge::frb;
 use rand_core::OsRng;
 use zeroize::Zeroizing;
 
-use cake_multisig_core::storage::{self, WrappingKey};
+use monero_multisig_core::storage::{self, WrappingKey};
 
-use cake_multisig_core::signing::view_pair;
+use monero_multisig_core::signing::view_pair;
 
 use super::{
   ceremony::GroupKeysHandle, device::DeviceKeysHandle, error::MultisigError, wallet::WalletHandle,

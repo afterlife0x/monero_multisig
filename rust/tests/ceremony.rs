@@ -11,7 +11,7 @@ use rand_core::OsRng;
 use ciphersuite::{group::GroupEncoding as _, Ciphersuite};
 use dkg::Participant;
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   ceremony::{start, GroupKeys},
   CeremonyError, DeviceKeys, Ed25519, GroupParams, IdentityKey, IdentitySignature, KeyError,
   MemberKeys, Roster, MAX_PARTICIPANTS,

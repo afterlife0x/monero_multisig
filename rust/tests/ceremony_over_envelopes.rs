@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 
 use rand_core::OsRng;
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   ceremony::{start, AwaitingCommitments, AwaitingShares, GroupKeys},
   envelope::{
     open, seal, seal_statement, Delivery, Inbox, InboxError, MessageKind, Statement,

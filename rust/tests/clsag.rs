@@ -25,7 +25,7 @@ use monero_clsag::{Clsag, ClsagContext, ClsagMultisig, Decoys};
 use monero_ed25519::{Commitment, CompressedPoint, Point, Scalar};
 use transcript::{RecommendedTranscript, Transcript as _};
 
-use cake_multisig_core::{ceremony::GroupKeys, Ed25519};
+use monero_multisig_core::{ceremony::GroupKeys, Ed25519};
 
 use common::*;
 
@@ -103,7 +103,7 @@ impl Input {
     )
     .unwrap();
     let (algorithm, mask) = ClsagMultisig::new(
-      RecommendedTranscript::new(b"Cake Multisig CLSAG test"),
+      RecommendedTranscript::new(b"Monero Multisig CLSAG test"),
       context,
     );
     mask.send(self.pseudo_out_mask);
@@ -343,7 +343,7 @@ fn a_corrupt_share_is_attributed_to_its_signer() {
 /// a signer that never left memory and one that was restored.
 #[test]
 fn restored_keys_still_sign() {
-  use cake_multisig_core::storage::{load_group_keys, store_group_keys, WrappingKey};
+  use monero_multisig_core::storage::{load_group_keys, store_group_keys, WrappingKey};
   let mut group = run(2, 3);
   let wrapping = WrappingKey::generate(&mut OsRng);
   let record = store_group_keys(&wrapping, &group[2], &mut OsRng).unwrap();

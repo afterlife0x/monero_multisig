@@ -18,7 +18,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 Future<BigInt> nodeChainHeight(
         {required FutureOr<NodeResponse> Function(NodeRequest) node,
         NodeLogin? login}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiNodeNodeChainHeight(node: node, login: login);
 
 /// A login for a node that requires one.

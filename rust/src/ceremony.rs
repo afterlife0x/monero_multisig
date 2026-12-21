@@ -55,10 +55,10 @@ use transcript::{RecommendedTranscript, Transcript as _};
 
 use crate::{CeremonyError, DeviceKeys, Ed25519, GroupParams, IdentitySignature, Roster};
 
-const CONTEXT_TRANSCRIPT: &[u8] = b"Cake Multisig DKG context v1";
-const CONFIRMATION_TRANSCRIPT: &[u8] = b"Cake Multisig DKG confirmation v1";
-const CONFIRMATION_DOMAIN: &[u8] = b"cake-multisig/dkg-confirmation/v1";
-const COMMIT_DOMAIN: &[u8] = b"cake-multisig/dkg-commit/v1";
+const CONTEXT_TRANSCRIPT: &[u8] = b"Monero Multisig DKG context v1";
+const CONFIRMATION_TRANSCRIPT: &[u8] = b"Monero Multisig DKG confirmation v1";
+const CONFIRMATION_DOMAIN: &[u8] = b"monero-multisig/dkg-confirmation/v1";
+const COMMIT_DOMAIN: &[u8] = b"monero-multisig/dkg-commit/v1";
 
 /// Length of the view-key part appended to round-1 (a point) and round-2 (a
 /// scalar) messages.

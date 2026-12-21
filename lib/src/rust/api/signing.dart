@@ -17,7 +17,7 @@ import 'wallet.dart';
 /// This group's address on `network`.
 String groupAddress(
         {required GroupKeysHandle keys, required Network network}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiSigningGroupAddress(keys: keys, network: network);
 
 /// Builds a proposal to pay `payments`, to be signed by `signers` (exactly
@@ -38,7 +38,7 @@ Future<Uint8List> propose(
         required List<Payment> payments,
         required Priority priority,
         required BigInt maxFee}) =>
-    CakeMultisigLib.instance.api.crateApiSigningPropose(
+    MoneroMultisigLib.instance.api.crateApiSigningPropose(
         wallet: wallet,
         keys: keys,
         node: node,
@@ -55,19 +55,19 @@ Future<void> warmDecoys(
         {required FutureOr<NodeResponse> Function(NodeRequest) node,
         NodeLogin? login,
         required Network network}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiSigningWarmDecoys(node: node, login: login, network: network);
 
 /// Where decoy-selection data is kept between sessions (the app's support
 /// directory). Without it, it is kept in memory only.
 void setDecoyCacheDirectory({required String path}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiSigningSetDecoyCacheDirectory(path: path);
 
 /// Reconstructs what `proposal` does, with change to this group.
 Future<Summary> summarize(
         {required GroupKeysHandle keys, required List<int> proposal}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiSigningSummarize(keys: keys, proposal: proposal);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SignedTransaction>>
@@ -99,7 +99,7 @@ abstract class SigningSession implements RustOpaqueInterface {
           required WalletHandle wallet,
           required List<int> proposal,
           required Network network}) =>
-      CakeMultisigLib.instance.api.crateApiSigningSigningSessionApprove(
+      MoneroMultisigLib.instance.api.crateApiSigningSigningSessionApprove(
           keys: keys, wallet: wallet, proposal: proposal, network: network);
 
   /// Takes the other signers' shares and returns the signed transaction,

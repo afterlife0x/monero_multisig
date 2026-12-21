@@ -2,4 +2,4 @@ rust_input: crate::api
 rust_root: rust/ffi/
 dart_output: lib/src/rust
 # Distinct from zkool's RustLib, which lives in the same app.
-dart_entrypoint_class_name: CakeMultisigLib
+dart_entrypoint_class_name: MoneroMultisigLib

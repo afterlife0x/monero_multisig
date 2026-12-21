@@ -50,7 +50,7 @@ Future<void> main() async {
 
 Future<void> run() async {
   await MoneroMultisig.initialize(
-      libraryPath: Platform.environment['CAKE_MULTISIG_DYLIB']);
+      libraryPath: Platform.environment['MONERO_MULTISIG_DYLIB']);
   final left = demo.temporaryVault(), right = demo.temporaryVault();
   try {
     final members = await demo.simulate(left, right);

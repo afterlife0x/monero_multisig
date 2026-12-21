@@ -49,14 +49,14 @@ def main():
     run('cargo', 'clippy', '--workspace', '--all-targets', *locked,
         '--', '-D', 'warnings', cwd=rust, timeout=1200)
     run('cargo', 'test', '--workspace', *locked, cwd=rust, timeout=1200)
-    run('cargo', 'build', '--release', *locked, '-p', 'cake_multisig',
+    run('cargo', 'build', '--release', *locked, '-p', 'monero_multisig_ffi',
         cwd=rust, timeout=1200)
-    run('cargo', 'build', '--release', *locked, '-p', 'cake_multisig_core',
+    run('cargo', 'build', '--release', *locked, '-p', 'monero_multisig_core',
         '--example', 'synthetic_chain', cwd=rust, timeout=1200)
-    library = {'darwin': 'libcake_multisig.dylib', 'linux': 'libcake_multisig.so',
-               'win32': 'cake_multisig.dll'}[sys.platform]
+    library = {'darwin': 'libmonero_multisig_ffi.dylib', 'linux': 'libmonero_multisig_ffi.so',
+               'win32': 'monero_multisig_ffi.dll'}[sys.platform]
     extension = '.exe' if os.name == 'nt' else ''
-    env['CAKE_MULTISIG_DYLIB'] = str(target / 'release' / library)
+    env['MONERO_MULTISIG_DYLIB'] = str(target / 'release' / library)
     env['MULTISIG_TEST_CHAIN'] = str(target / 'release/examples' / ('synthetic_chain' + extension))
     run('dart', 'example/ceremony.dart')
     run('dart', 'example/wallet.dart')

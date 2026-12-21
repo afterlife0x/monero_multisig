@@ -21,9 +21,9 @@ import 'dart:convert';
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
 
-abstract class CakeMultisigLibApiImplPlatform
-    extends BaseApiImpl<CakeMultisigLibWire> {
-  CakeMultisigLibApiImplPlatform({
+abstract class MoneroMultisigLibApiImplPlatform
+    extends BaseApiImpl<MoneroMultisigLibWire> {
+  MoneroMultisigLibApiImplPlatform({
     required super.handler,
     required super.wire,
     required super.generalizedFrbRustBinding,
@@ -1054,8 +1054,8 @@ abstract class CakeMultisigLibApiImplPlatform
 
 // Section: wire_class
 
-class CakeMultisigLibWire implements BaseWire {
-  CakeMultisigLibWire.fromExternalLibrary(ExternalLibrary lib);
+class MoneroMultisigLibWire implements BaseWire {
+  MoneroMultisigLibWire.fromExternalLibrary(ExternalLibrary lib);
 
   void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDeviceKeysHandle(
           int ptr) =>
@@ -1167,11 +1167,11 @@ class CakeMultisigLibWire implements BaseWire {
 }
 
 @JS('wasm_bindgen')
-external CakeMultisigLibWasmModule get wasmModule;
+external MoneroMultisigLibWasmModule get wasmModule;
 
 @JS()
 @anonymous
-extension type CakeMultisigLibWasmModule._(JSObject _) implements JSObject {
+extension type MoneroMultisigLibWasmModule._(JSObject _) implements JSObject {
   external void
       rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDeviceKeysHandle(
           int ptr);

@@ -54,7 +54,7 @@ use thiserror::Error;
 use crate::ceremony::GroupKeys;
 
 const PROPOSAL_VERSION: u8 = 1;
-const PROPOSAL_ID_TRANSCRIPT: &[u8] = b"Cake Multisig proposal id v1";
+const PROPOSAL_ID_TRANSCRIPT: &[u8] = b"Monero Multisig proposal id v1";
 /// Payments per transaction. Monero allows 16 outputs and the group always
 /// takes one for its change.
 pub const MAX_PAYMENTS: usize = 15;

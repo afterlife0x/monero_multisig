@@ -29,7 +29,7 @@ Future<void> main() async {
 Future<void> run() async {
   await checkNodeContract();
   await checkSpendExchange();
-  final path = Platform.environment['CAKE_MULTISIG_DYLIB']!;
+  final path = Platform.environment['MONERO_MULTISIG_DYLIB']!;
   await Future.wait([
     MoneroMultisig.initialize(libraryPath: path),
     MoneroMultisig.initialize()

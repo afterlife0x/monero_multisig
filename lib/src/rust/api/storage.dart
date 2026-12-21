@@ -15,31 +15,31 @@ import 'wallet.dart';
 /// Seals this device's keys.
 Future<Uint8List> sealDeviceKeys(
         {required WrappingKeyHandle key, required DeviceKeysHandle device}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiStorageSealDeviceKeys(key: key, device: device);
 
 /// Opens this device's keys.
 Future<DeviceKeysHandle> openDeviceKeys(
         {required WrappingKeyHandle key, required List<int> record}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiStorageOpenDeviceKeys(key: key, record: record);
 
 /// Seals a member's group keys.
 Future<Uint8List> sealGroupKeys(
         {required WrappingKeyHandle key, required GroupKeysHandle keys}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiStorageSealGroupKeys(key: key, keys: keys);
 
 /// Opens a member's group keys and checks them against their group.
 Future<GroupKeysHandle> openGroupKeys(
         {required WrappingKeyHandle key, required List<int> record}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiStorageOpenGroupKeys(key: key, record: record);
 
 /// Seals the wallet state.
 Future<Uint8List> sealWallet(
         {required WrappingKeyHandle key, required WalletHandle wallet}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiStorageSealWallet(key: key, wallet: wallet);
 
 /// Opens the wallet state of the group `keys` belong to. A state of another
@@ -48,7 +48,7 @@ Future<WalletHandle> openWallet(
         {required WrappingKeyHandle key,
         required GroupKeysHandle keys,
         required List<int> record}) =>
-    CakeMultisigLib.instance.api
+    MoneroMultisigLib.instance.api
         .crateApiStorageOpenWallet(key: key, keys: keys, record: record);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<WrappingKeyHandle>>
@@ -56,13 +56,13 @@ abstract class WrappingKeyHandle implements RustOpaqueInterface {
   /// Takes the key the platform deposited (see [`crate::native`]) with
   /// `token`. Each deposit can be claimed once.
   static WrappingKeyHandle claim({required PlatformInt64 token}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiStorageWrappingKeyHandleClaim(token: token);
 
   /// Takes the 32-byte key from Dart, for platforms without a native path
   /// and for tests. The key then also exists in Dart's and the bridge's
   /// buffers, which are never wiped: prefer [`WrappingKeyHandle::claim`].
   factory WrappingKeyHandle({required List<int> key}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiStorageWrappingKeyHandleNew(key: key);
 }

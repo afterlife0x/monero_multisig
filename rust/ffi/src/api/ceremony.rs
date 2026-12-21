@@ -16,7 +16,7 @@ use std::collections::BTreeMap;
 
 use zeroize::Zeroize;
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   ceremony::{self, AwaitingCommitments, AwaitingConfirmations, AwaitingShares, GroupKeys},
   envelope::{self, Inbox, MessageKind},
   CeremonyError, IdentitySignature, Roster,
@@ -333,7 +333,7 @@ impl GroupKeysHandle {
     };
     self.0.verify_commit(
       index,
-      &cake_multisig_core::IdentitySignature::from_bytes(&bytes),
+      &monero_multisig_core::IdentitySignature::from_bytes(&bytes),
     )
   }
 

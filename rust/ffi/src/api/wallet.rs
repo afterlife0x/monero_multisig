@@ -12,7 +12,7 @@ use std::sync::{
 
 use flutter_rust_bridge::{frb, DartFnFuture};
 
-use cake_multisig_core::{
+use monero_multisig_core::{
   signing::{view_pair, Proposal},
   wallet::{GroupWallet, SpendRecord, WalletError},
 };

@@ -5487,126 +5487,126 @@ mod io {
   flutter_rust_bridge::frb_generated_boilerplate_io!();
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDeviceKeysHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDeviceKeysHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<DeviceKeysHandle>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDeviceKeysHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDeviceKeysHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<DeviceKeysHandle>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDkgSession(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDkgSession(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<DkgSession>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDkgSession(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDkgSession(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<DkgSession>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupKeysHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupKeysHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<GroupKeysHandle>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupKeysHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupKeysHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<GroupKeysHandle>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboxHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboxHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboxHandle>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboxHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboxHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboxHandle>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRosterHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRosterHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RosterHandle>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRosterHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRosterHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RosterHandle>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSignedTransaction(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSignedTransaction(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SignedTransaction>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSignedTransaction(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSignedTransaction(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SignedTransaction>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSigningSession(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSigningSession(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SigningSession>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSigningSession(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSigningSession(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SigningSession>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWalletHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWalletHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<WalletHandle>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWalletHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWalletHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<WalletHandle>>::decrement_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWrappingKeyHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWrappingKeyHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<WrappingKeyHandle>>::increment_strong_count(ptr as _);
   }
 
   #[unsafe(no_mangle)]
-  pub extern "C" fn frbgen_cake_multisig_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWrappingKeyHandle(
+  pub extern "C" fn frbgen_monero_multisig_ffi_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerWrappingKeyHandle(
     ptr: *const std::ffi::c_void,
   ) {
     MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<WrappingKeyHandle>>::decrement_strong_count(ptr as _);

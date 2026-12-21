@@ -21,16 +21,16 @@ import 'frb_generated.io.dart'
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Main entrypoint of the Rust API
-class CakeMultisigLib extends BaseEntrypoint<CakeMultisigLibApi,
-    CakeMultisigLibApiImpl, CakeMultisigLibWire> {
+class MoneroMultisigLib extends BaseEntrypoint<MoneroMultisigLibApi,
+    MoneroMultisigLibApiImpl, MoneroMultisigLibWire> {
   @internal
-  static final instance = CakeMultisigLib._();
+  static final instance = MoneroMultisigLib._();
 
-  CakeMultisigLib._();
+  MoneroMultisigLib._();
 
   /// Initialize flutter_rust_bridge
   static Future<void> init({
-    CakeMultisigLibApi? api,
+    MoneroMultisigLibApi? api,
     BaseHandler? handler,
     ExternalLibrary? externalLibrary,
     bool forceSameCodegenVersion = true,
@@ -46,7 +46,7 @@ class CakeMultisigLib extends BaseEntrypoint<CakeMultisigLibApi,
   /// Initialize flutter_rust_bridge in mock mode.
   /// No libraries for FFI are loaded.
   static void initMock({
-    required CakeMultisigLibApi api,
+    required MoneroMultisigLibApi api,
   }) {
     instance.initMockImpl(
       api: api,
@@ -60,12 +60,12 @@ class CakeMultisigLib extends BaseEntrypoint<CakeMultisigLibApi,
   static void dispose() => instance.disposeImpl();
 
   @override
-  ApiImplConstructor<CakeMultisigLibApiImpl, CakeMultisigLibWire>
-      get apiImplConstructor => CakeMultisigLibApiImpl.new;
+  ApiImplConstructor<MoneroMultisigLibApiImpl, MoneroMultisigLibWire>
+      get apiImplConstructor => MoneroMultisigLibApiImpl.new;
 
   @override
-  WireConstructor<CakeMultisigLibWire> get wireConstructor =>
-      CakeMultisigLibWire.fromExternalLibrary;
+  WireConstructor<MoneroMultisigLibWire> get wireConstructor =>
+      MoneroMultisigLibWire.fromExternalLibrary;
 
   @override
   Future<void> executeRustInitializers() async {
@@ -84,13 +84,13 @@ class CakeMultisigLib extends BaseEntrypoint<CakeMultisigLibApi,
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-    stem: 'cake_multisig',
+    stem: 'monero_multisig_ffi',
     ioDirectory: 'rust/ffi/target/release/',
     webPrefix: 'pkg/',
   );
 }
 
-abstract class CakeMultisigLibApi extends BaseApi {
+abstract class MoneroMultisigLibApi extends BaseApi {
   Uint8List crateApiDeviceDeviceKeysHandleFingerprint(
       {required DeviceKeysHandle that});
 
@@ -407,9 +407,9 @@ abstract class CakeMultisigLibApi extends BaseApi {
       get rust_arc_decrement_strong_count_WrappingKeyHandlePtr;
 }
 
-class CakeMultisigLibApiImpl extends CakeMultisigLibApiImplPlatform
-    implements CakeMultisigLibApi {
-  CakeMultisigLibApiImpl({
+class MoneroMultisigLibApiImpl extends MoneroMultisigLibApiImplPlatform
+    implements MoneroMultisigLibApi {
+  MoneroMultisigLibApiImpl({
     required super.handler,
     required super.wire,
     required super.generalizedFrbRustBinding,
@@ -4784,23 +4784,23 @@ class DeviceKeysHandleImpl extends RustOpaque implements DeviceKeysHandle {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_DeviceKeysHandle,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_DeviceKeysHandle,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_DeviceKeysHandlePtr,
   );
 
   /// A 32-byte digest of the public keys, for members to compare out of band.
   Uint8List fingerprint() =>
-      CakeMultisigLib.instance.api.crateApiDeviceDeviceKeysHandleFingerprint(
+      MoneroMultisigLib.instance.api.crateApiDeviceDeviceKeysHandleFingerprint(
         that: this,
       );
 
   /// The public keys to share with the other members.
   Uint8List publicKeys() =>
-      CakeMultisigLib.instance.api.crateApiDeviceDeviceKeysHandlePublicKeys(
+      MoneroMultisigLib.instance.api.crateApiDeviceDeviceKeysHandlePublicKeys(
         that: this,
       );
 }
@@ -4816,16 +4816,17 @@ class DkgSessionImpl extends RustOpaque implements DkgSession {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        CakeMultisigLib.instance.api.rust_arc_increment_strong_count_DkgSession,
-    rustArcDecrementStrongCount:
-        CakeMultisigLib.instance.api.rust_arc_decrement_strong_count_DkgSession,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
+        .instance.api.rust_arc_increment_strong_count_DkgSession,
+    rustArcDecrementStrongCount: MoneroMultisigLib
+        .instance.api.rust_arc_decrement_strong_count_DkgSession,
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_DkgSessionPtr,
   );
 
   /// Drops the ceremony state.
-  void abort() => CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionAbort(
+  void abort() =>
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionAbort(
         that: this,
       );
 
@@ -4838,25 +4839,25 @@ class DkgSessionImpl extends RustOpaque implements DkgSession {
   /// sender is proven equivocation and ends the ceremony.
   Future<int> addShare(
           {required List<int> envelope, required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionAddShare(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionAddShare(
           that: this, envelope: envelope, device: device);
 
   /// Checks every other member's confirmation and returns the group keys.
   Future<GroupKeysHandle> complete(
           {required List<IndexedBytes> confirmations}) =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionComplete(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionComplete(
           that: this, confirmations: confirmations);
 
   /// Uses the shares from [`DkgSession::add_share`] and returns this member's
   /// 64-byte confirmation signature, to broadcast. Refused without consuming
   /// the ceremony until round 1 was processed and every share arrived.
   Future<Uint8List> confirm({required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiCeremonyDkgSessionConfirm(that: this, device: device);
 
   /// Whether a share from every other member arrived.
   bool hasAllShares() =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionHasAllShares(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionHasAllShares(
         that: this,
       );
 
@@ -4866,8 +4867,9 @@ class DkgSessionImpl extends RustOpaque implements DkgSession {
   Future<List<IndexedBytes>> receiveCommitments(
           {required List<IndexedBytes> messages,
           required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionReceiveCommitments(
-          that: this, messages: messages, device: device);
+      MoneroMultisigLib.instance.api
+          .crateApiCeremonyDkgSessionReceiveCommitments(
+              that: this, messages: messages, device: device);
 
   /// Takes the round-2 envelopes addressed to this member, as received, and
   /// returns this member's 64-byte confirmation signature, to broadcast.
@@ -4880,19 +4882,19 @@ class DkgSessionImpl extends RustOpaque implements DkgSession {
   Future<Uint8List> receiveShares(
           {required List<Uint8List> envelopes,
           required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionReceiveShares(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionReceiveShares(
           that: this, envelopes: envelopes, device: device);
 
   /// This member's round-1 broadcast.
   Uint8List round1() =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionRound1(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionRound1(
         that: this,
       );
 
   /// The transcript hash every member must have signed, once shares were
   /// received.
   Uint8List transcriptHash() =>
-      CakeMultisigLib.instance.api.crateApiCeremonyDkgSessionTranscriptHash(
+      MoneroMultisigLib.instance.api.crateApiCeremonyDkgSessionTranscriptHash(
         that: this,
       );
 }
@@ -4908,29 +4910,29 @@ class GroupKeysHandleImpl extends RustOpaque implements GroupKeysHandle {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_GroupKeysHandle,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_GroupKeysHandle,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_GroupKeysHandlePtr,
   );
 
   /// This member's commit to the finished group (64 bytes): send it to every
   /// other member once the ceremony completed. See [`GroupKeysHandle::verify_commit`].
   Future<Uint8List> commit({required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiCeremonyGroupKeysHandleCommit(that: this, device: device);
 
   /// The group's public description.
   GroupInfo info() =>
-      CakeMultisigLib.instance.api.crateApiCeremonyGroupKeysHandleInfo(
+      MoneroMultisigLib.instance.api.crateApiCeremonyGroupKeysHandleInfo(
         that: this,
       );
 
   /// The group's roster.
   RosterHandle roster() =>
-      CakeMultisigLib.instance.api.crateApiCeremonyGroupKeysHandleRoster(
+      MoneroMultisigLib.instance.api.crateApiCeremonyGroupKeysHandleRoster(
         that: this,
       );
 
@@ -4938,8 +4940,9 @@ class GroupKeysHandleImpl extends RustOpaque implements GroupKeysHandle {
   /// every other member's commit proves every member holds its keys: only
   /// then may the group's address be shown and funds received.
   bool verifyCommit({required int index, required List<int> signature}) =>
-      CakeMultisigLib.instance.api.crateApiCeremonyGroupKeysHandleVerifyCommit(
-          that: this, index: index, signature: signature);
+      MoneroMultisigLib.instance.api
+          .crateApiCeremonyGroupKeysHandleVerifyCommit(
+              that: this, index: index, signature: signature);
 }
 
 @sealed
@@ -4953,11 +4956,11 @@ class InboxHandleImpl extends RustOpaque implements InboxHandle {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_InboxHandle,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_InboxHandle,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_InboxHandlePtr,
   );
 
@@ -4971,7 +4974,7 @@ class InboxHandleImpl extends RustOpaque implements InboxHandle {
           required RosterHandle roster,
           required int me,
           required List<int> envelope}) =>
-      CakeMultisigLib.instance.api.crateApiEnvelopeInboxHandleReceive(
+      MoneroMultisigLib.instance.api.crateApiEnvelopeInboxHandleReceive(
           that: this,
           device: device,
           roster: roster,
@@ -4990,31 +4993,31 @@ class RosterHandleImpl extends RustOpaque implements RosterHandle {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_RosterHandle,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_RosterHandle,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_RosterHandlePtr,
   );
 
   /// The fingerprint of member `index`.
-  Uint8List? fingerprint({required int index}) => CakeMultisigLib.instance.api
+  Uint8List? fingerprint({required int index}) => MoneroMultisigLib.instance.api
       .crateApiDeviceRosterHandleFingerprint(that: this, index: index);
 
   /// The participant index of `device` in this roster, if it is a member.
   int? indexOf({required DeviceKeysHandle device}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiDeviceRosterHandleIndexOf(that: this, device: device);
 
   /// The number of members.
-  int size() => CakeMultisigLib.instance.api.crateApiDeviceRosterHandleSize(
+  int size() => MoneroMultisigLib.instance.api.crateApiDeviceRosterHandleSize(
         that: this,
       );
 
   /// The signatures required.
   int threshold() =>
-      CakeMultisigLib.instance.api.crateApiDeviceRosterHandleThreshold(
+      MoneroMultisigLib.instance.api.crateApiDeviceRosterHandleThreshold(
         that: this,
       );
 }
@@ -5031,17 +5034,17 @@ class SignedTransactionImpl extends RustOpaque implements SignedTransaction {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_SignedTransaction,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_SignedTransaction,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_SignedTransactionPtr,
   );
 
   /// The transaction hash.
   Uint8List hash() =>
-      CakeMultisigLib.instance.api.crateApiSigningSignedTransactionHash(
+      MoneroMultisigLib.instance.api.crateApiSigningSignedTransactionHash(
         that: this,
       );
 
@@ -5049,12 +5052,12 @@ class SignedTransactionImpl extends RustOpaque implements SignedTransaction {
   Future<void> publish(
           {required FutureOr<NodeResponse> Function(NodeRequest) node,
           NodeLogin? login}) =>
-      CakeMultisigLib.instance.api.crateApiSigningSignedTransactionPublish(
+      MoneroMultisigLib.instance.api.crateApiSigningSignedTransactionPublish(
           that: this, node: node, login: login);
 
   /// The serialized transaction.
   Uint8List toBytes() =>
-      CakeMultisigLib.instance.api.crateApiSigningSignedTransactionToBytes(
+      MoneroMultisigLib.instance.api.crateApiSigningSignedTransactionToBytes(
         that: this,
       );
 }
@@ -5070,29 +5073,29 @@ class SigningSessionImpl extends RustOpaque implements SigningSession {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_SigningSession,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_SigningSession,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_SigningSessionPtr,
   );
 
   /// Takes the other signers' shares and returns the signed transaction,
   /// checked to be exactly the proposal.
   Future<SignedTransaction> complete({required List<IndexedBytes> shares}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiSigningSigningSessionComplete(that: this, shares: shares);
 
   /// This signer's preprocess, to broadcast to the other signers.
   Uint8List preprocess() =>
-      CakeMultisigLib.instance.api.crateApiSigningSigningSessionPreprocess(
+      MoneroMultisigLib.instance.api.crateApiSigningSigningSessionPreprocess(
         that: this,
       );
 
   /// Takes the other signers' preprocesses and returns this signer's share.
   Future<Uint8List> sign({required List<IndexedBytes> preprocesses}) =>
-      CakeMultisigLib.instance.api.crateApiSigningSigningSessionSign(
+      MoneroMultisigLib.instance.api.crateApiSigningSigningSessionSign(
           that: this, preprocesses: preprocesses);
 }
 
@@ -5107,17 +5110,17 @@ class WalletHandleImpl extends RustOpaque implements WalletHandle {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_WalletHandle,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_WalletHandle,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_WalletHandlePtr,
   );
 
   /// The balance.
   Balance balance() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleBalance(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleBalance(
         that: this,
       );
 
@@ -5127,17 +5130,17 @@ class WalletHandleImpl extends RustOpaque implements WalletHandle {
   /// member's share never left the device) or that the user gave up
   /// knowingly. True if it was pending.
   Future<bool> forgetProposal({required List<int> proposalId}) =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleForgetProposal(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleForgetProposal(
           that: this, proposalId: proposalId);
 
   /// The last block scanned, if any.
   BigInt? height() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleHeight(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleHeight(
         that: this,
       );
 
   /// Whether this wallet already recorded the proposal's transaction.
-  bool knowsSpend({required List<int> proposalId}) => CakeMultisigLib
+  bool knowsSpend({required List<int> proposalId}) => MoneroMultisigLib
       .instance.api
       .crateApiWalletWalletHandleKnowsSpend(that: this, proposalId: proposalId);
 
@@ -5151,32 +5154,32 @@ class WalletHandleImpl extends RustOpaque implements WalletHandle {
           {required List<Uint8List> records,
           required FutureOr<NodeResponse> Function(NodeRequest) node,
           NodeLogin? login}) =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleLearnSpends(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleLearnSpends(
           that: this, records: records, node: node, login: login);
 
   /// The proposals that may still be published: their inputs are reserved,
   /// and a new proposal must replace them (or they must be released).
   List<PendingProposal> pending() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandlePending(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandlePending(
         that: this,
       );
 
   /// Every output received, oldest first.
   List<ReceivedOutput> received() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleReceived(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleReceived(
         that: this,
       );
 
   /// Every confirmed transaction the group sent, oldest first.
   List<SentTransaction> sent() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleSent(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleSent(
         that: this,
       );
 
   /// The group's confirmed transactions this wallet knows, newest first, as
   /// records for a member that did not take part in them.
   List<KnownSpend> spendRecords() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleSpendRecords(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleSpendRecords(
         that: this,
       );
 
@@ -5189,13 +5192,13 @@ class WalletHandleImpl extends RustOpaque implements WalletHandle {
   Future<SyncReport> sync_(
           {required FutureOr<NodeResponse> Function(NodeRequest) node,
           NodeLogin? login}) =>
-      CakeMultisigLib.instance.api
+      MoneroMultisigLib.instance.api
           .crateApiWalletWalletHandleSync(that: this, node: node, login: login);
 
   /// How far the running sync is, once it knows the node's tip; `None` when
   /// no sync runs or it is still connecting.
   SyncProgress? syncProgress() =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleSyncProgress(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleSyncProgress(
         that: this,
       );
 
@@ -5204,7 +5207,7 @@ class WalletHandleImpl extends RustOpaque implements WalletHandle {
   /// approved.
   Future<void> trackProposal(
           {required GroupKeysHandle keys, required List<int> proposal}) =>
-      CakeMultisigLib.instance.api.crateApiWalletWalletHandleTrackProposal(
+      MoneroMultisigLib.instance.api.crateApiWalletWalletHandleTrackProposal(
           that: this, keys: keys, proposal: proposal);
 }
 
@@ -5220,11 +5223,11 @@ class WrappingKeyHandleImpl extends RustOpaque implements WrappingKeyHandle {
       : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: CakeMultisigLib
+    rustArcIncrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_increment_strong_count_WrappingKeyHandle,
-    rustArcDecrementStrongCount: CakeMultisigLib
+    rustArcDecrementStrongCount: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_WrappingKeyHandle,
-    rustArcDecrementStrongCountPtr: CakeMultisigLib
+    rustArcDecrementStrongCountPtr: MoneroMultisigLib
         .instance.api.rust_arc_decrement_strong_count_WrappingKeyHandlePtr,
   );
 }
