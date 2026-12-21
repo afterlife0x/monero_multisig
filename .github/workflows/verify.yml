@@ -41,6 +41,9 @@ jobs:
       - name: Exercise a disposable local chain
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends monero
-          python3 tool/regtest.py
+          # Ubuntu ships 0.18.3.1, with which the regtest fails: use the official release.
+          curl -fsSLO https://downloads.getmonero.org/cli/monero-linux-x64-v0.18.5.5.tar.bz2
+          echo "143522112e46ff2a878e96986302da732fa51a34411e4a3a75e75c3775f82978  monero-linux-x64-v0.18.5.5.tar.bz2" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/monero"
+          tar -xjf monero-linux-x64-v0.18.5.5.tar.bz2 -C "$RUNNER_TEMP/monero" --strip-components=1
+          python3 tool/regtest.py --monerod "$RUNNER_TEMP/monero/monerod"
